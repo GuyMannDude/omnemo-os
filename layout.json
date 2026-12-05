@@ -17,7 +17,7 @@
     "guy.utils",
     "omarchy.audio",
     "guy.clock",
-    "omarchy.power"
+    "guy.power"
   ],
   "tray": [
     "omarchy.network",

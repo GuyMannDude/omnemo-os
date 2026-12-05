@@ -29,7 +29,7 @@ For an agent installing and using Omnemo OS; details in robot.info `getting_the_
 
 - [bin/omnemo-os](https://github.com/GuyMannDude/omnemo-os/blob/main/bin/omnemo-os): The whole edition layer: install, update, uninstall, status, repair.
 - [layout.json](https://github.com/GuyMannDude/omnemo-os/blob/main/layout.json): The bar layout it writes.
-- [plugins/](https://github.com/GuyMannDude/omnemo-os/tree/main/plugins): The seven bar plugins (QML).
+- [plugins/](https://github.com/GuyMannDude/omnemo-os/tree/main/plugins): The eight bar plugins (QML).
 - [system/](https://github.com/GuyMannDude/omnemo-os/tree/main/system): The one-bar guard, the minimize helper, the icon updater, the bar look files.
 
 ## Related
