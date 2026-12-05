@@ -464,17 +464,31 @@ BarWidget {
           source: visible ? root.windowIcon(windowTile.modelData) : ""
         }
 
-        // The plate behind the icon (see windowPlate above). A minimized
-        // window's plate goes grey and its icon fades a little.
+        // A badge: first a soft shadow, one pixel lower, then the plate (see
+        // windowPlate above), then a star on the window in front.
         Rectangle {
           anchors.centerIn: parent
+          anchors.verticalCenterOffset: 1
           width: root.plateSize
           height: root.plateSize
           radius: 7
-          color: windowTile.modelData.minimized ? Qt.darker(root.windowPlate, 1.25) : root.windowPlate
+          color: "#66000000"
+        }
+        // Open window: white plate with the rim. Minimized: a plain grey
+        // plate, no rim.
+        Rectangle {
+          id: plate
+          readonly property bool down: windowTile.modelData.minimized
+          z: 0.6
+          anchors.centerIn: parent
+          width: root.plateSize
+          height: width
+          radius: 7
+          color: down ? Qt.darker(root.windowPlate, 1.25) : root.windowPlate
           border.width: 1
-          border.color: root.windowPlate
+          border.color: down ? Qt.darker(root.windowPlate, 1.25) : root.windowPlate
           Rectangle {
+            visible: !plate.down
             anchors.fill: parent
             anchors.margins: 1
             radius: 6
@@ -484,16 +498,27 @@ BarWidget {
           }
         }
 
-        // The window in front gets a line under its icon.
+        // The window in front wears a gold star at the plate's top right corner.
         Rectangle {
           visible: windowTile.modelData.activated
-          anchors.bottom: parent.bottom
-          anchors.bottomMargin: 2
-          anchors.horizontalCenter: parent.horizontalCenter
-          width: parent.width - 12
-          height: 2
-          radius: 1
-          color: tints.accent
+          z: 2
+          anchors.right: plate.right
+          anchors.top: plate.top
+          anchors.rightMargin: -3
+          anchors.topMargin: -1
+          width: 12
+          height: 12
+          radius: 6
+          color: "#2b3016"
+          border.width: 1
+          border.color: "#FFD54A"
+          Text {
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: -0.5
+            text: "\u2605"
+            color: "#FFD54A"
+            font.pixelSize: 8
+          }
         }
       }
     }
