@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "guy.utils",
-  "name": "Settings wrench",
+  "name": "This computer",
   "version": "0.9.3",
   "author": "Project Sparks",
-  "description": "A wrench on the right of the bar that pops up Wi-Fi, Bluetooth, Display, Weather, World clocks and Calendar by name",
+  "description": "A computer screen icon on the right of the bar that pops up All settings, Wi-Fi, Bluetooth, Display, Sound, Weather, World clocks and Calendar by name",
   "kinds": [
     "bar-widget"
   ],
@@ -12,7 +12,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Settings wrench",
+    "displayName": "This computer",
     "description": "Quick settings with names, like the Windows quick settings",
     "category": "System",
     "allowMultiple": false

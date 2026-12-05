@@ -31,7 +31,7 @@
     "Version gate: installs only on Omarchy 4.5 stable or newer (package omarchy >= 4.5.0-1); a 4.5.0 pre-release only with --allow-rc; anything older is refused before any change.",
     "Refuses before changing anything if a file it would create is already there and not its own, or if it is already installed.",
     "Backs up first: shell.json, the workspace-layouts folder, hyprland.lua, bindings.lua, looknfeel.lua, the Omarchy menu file and every other managed file go to ~/.local/state/omnemo-os/backup/<UTC time>/, and the install record ~/.local/state/omnemo-os/installed.json is written BEFORE any change, so even an install that dies partway can be undone.",
-    "Seven bar plugins: guy.taskbar (AI, Browsers, Web apps, Files, Apps, Settings, one icon per open window), guy.tools (Tools menu), guy.help (\"?\" guide with live memory numbers), guy.favorites, guy.utils (wrench: Wi-Fi, Bluetooth, Display, Sound, Weather, clocks, calendar, all settings), guy.clock, guy.flag (the flag-style bar).",
+    "Eight bar plugins: guy.taskbar (AI, Browsers, Web apps, Files, Apps, one icon per open window), guy.tools (Tools menu), guy.help (\"?\" guide with live memory numbers), guy.favorites, guy.utils (computer screen icon: all settings, Wi-Fi, Bluetooth, Display, Sound, Weather, clocks, calendar), guy.clock (time over date), guy.power (Omarchy's power panel with a Turn off row), guy.flag (the flag-style bar).",
     "Desktop settings it changes: bar at the bottom, solid background under the flag layer, its own bar layout, stock dock off, floating workspaces by default, new floating windows centred and sized to fit above the bar, an Apps entry in the Omarchy menu, Super+Alt+Space opens the Apps list, Super+M minimizes to the taskbar on every kind of workspace, no pointer jump on a taskbar switch.",
     "Everyday extras: a one-bar guard (systemd user timer, every 30 s, keeps exactly one bar running), friendly names (foot → Terminal, Calculator, Writer), text files open in Writer, stand-ins for two missing icon sets, a Hwy 180 wallpaper choice (never set as the current wallpaper).",
     "Colored bar icons: downloads the Papirus icon set (GPL-3.0, release 20260801, checksum checked) into its own folder; offline, the bar uses one-color glyphs and `omnemo-os repair` fetches them later.",
@@ -155,7 +155,7 @@
     "Click ? on the bar to see how many memories your AI helpers have saved.",
     "In a virtual machine, turn on Stay Awake before a long install: Omarchy's idle lock can stop the final bar restart.",
     "If the bar is one plain colour with no flag, `omarchy restart shell` fixes it.",
-    "Tools, the wrench, Favorites and ? can be opened from a terminal: `omarchy-shell shell summon <id> {}`."
+    "Tools, the computer icon, Favorites and ? can be opened from a terminal: `omarchy-shell shell summon <id> {}`."
   ],
 
   "getting_the_most_out_of_it": {

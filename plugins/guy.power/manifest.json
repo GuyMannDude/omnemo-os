@@ -4,7 +4,7 @@
   "name": "My Power",
   "version": "1.0.0",
   "author": "Omarchy",
-  "description": "Battery, power profile, and system stats",
+  "description": "Omarchy's power panel (battery, power profile, system stats) with a power symbol on the bar and a Turn off row: Lock, Restart or shut down",
   "kinds": [
     "bar-widget"
   ],

@@ -1,3 +1,5 @@
+// Copied from omarchy.power, Omarchy 4.5.0, MIT: see LICENSE.omarchy in this folder.
+// Our changes: a power symbol on the bar, and a 'Turn off' row in the panel.
 import QtQuick
 import Quickshell
 import Quickshell.Io

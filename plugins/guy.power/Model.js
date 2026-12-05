@@ -1,3 +1,4 @@
+// Copied unchanged from omarchy.power, Omarchy 4.5.0, MIT: see LICENSE.omarchy in this folder.
 function clampIndex(index, length) {
   if (length <= 0) return 0
   return Math.max(0, Math.min(length - 1, index))
