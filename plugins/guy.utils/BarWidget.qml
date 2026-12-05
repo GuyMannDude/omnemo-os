@@ -24,14 +24,14 @@ BarWidget {
   function panel(id) { return ["omarchy-shell", "shell", "summon", id, "{}"] }
 
   readonly property var tools: [
+    { glyph: glyph(0xf0493), color: "apps/org.gnome.Settings", tint: "green", label: "All settings",     command: ["omarchy-menu", "toggle"] },
     { glyph: glyph(0xf05a9), color: "apps/nm-device-wireless", tint: "blue", label: "Wi-Fi & internet", command: root.panel("omarchy.network") },
     { glyph: glyph(0xf00af), color: "apps/blueman", tint: "blue", label: "Bluetooth",        command: root.panel("omarchy.bluetooth") },
     { glyph: glyph(0xf0379), color: "devices/video-display", tint: "cyan", label: "Display",          command: root.panel("omarchy.monitor") },
     { glyph: glyph(0xf057e), color: "apps/preferences-desktop-sound", tint: "cyan", label: "Sound",            command: root.panel("omarchy.audio") },
     { glyph: glyph(0xf0595), color: "apps/org.gnome.Weather", tint: "yellow", label: "Weather",          command: root.panel("omarchy.weather") },
     { glyph: glyph(0xf01e7), color: "apps/org.gnome.clocks", tint: "orange", label: "World clocks",     command: root.panel("omarchy.elsewhen") },
-    { glyph: glyph(0xf00ed), color: "apps/org.gnome.Calendar", tint: "magenta", label: "Calendar",         command: root.panel("guy.clock") },
-    { glyph: glyph(0xf0493), color: "apps/org.gnome.Settings", tint: "green", label: "All settings",     command: ["omarchy-menu", "toggle"] }
+    { glyph: glyph(0xf00ed), color: "apps/org.gnome.Calendar", tint: "magenta", label: "Calendar",         command: root.panel("guy.clock") }
   ]
 
   property bool popupOpen: false
@@ -59,7 +59,7 @@ BarWidget {
     hasVisualContent: colorIcon.status === Image.Ready
     active: root.popupOpen
     useActiveColor: false
-    tooltipText: root.popupOpen ? "" : "Settings: Wi-Fi, Bluetooth, Display, Sound, Weather, World clocks, Calendar"
+    tooltipText: root.popupOpen ? "" : "This computer: all settings, Wi-Fi, Bluetooth, Display, Sound, Weather, World clocks, Calendar"
     onPressed: function(b) { if (b === Qt.LeftButton) root.popupOpen = !root.popupOpen }
 
     // Colored icon (Papirus); the glyph above shows only if it is missing.
@@ -71,7 +71,9 @@ BarWidget {
       sourceSize.width: 48
       sourceSize.height: 48
       smooth: true
-      source: "file://" + Quickshell.env("HOME") + "/.local/share/omnemo-os/icons/48x48/apps/preferences-system.svg"
+      // The icon set's computer screen (a wrench until 0.9.3). The wrench
+      // glyph above still shows when the icon set is missing.
+      source: "file://" + Quickshell.env("HOME") + "/.local/share/omnemo-os/icons/48x48/devices/computer.svg"
       visible: status === Image.Ready
     }
   }

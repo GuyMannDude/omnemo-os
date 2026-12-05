@@ -18,7 +18,7 @@ NEEDED=(apps/accessories-calculator apps/accessories-text-editor apps/appgrid
         apps/preferences-desktop-keyboard-shortcuts apps/preferences-desktop-sound
         apps/preferences-desktop-wallpaper apps/preferences-system apps/simplescreenrecorder
         apps/system-lock-screen apps/system-shutdown apps/utilities-terminal
-        devices/video-display places/folder status/starred)
+        devices/computer devices/video-display places/folder status/starred)
 say() { printf 'icons: %s\n' "$*"; }
 die() { printf 'icons: %s\n' "$*" >&2; exit 1; }
 
