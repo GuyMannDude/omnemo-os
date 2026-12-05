@@ -57,6 +57,7 @@ Now look, for one minute:
   - the bar is at the bottom, with the flag showing through it
   - the AI meter shows once, next to the taskbar
   - Tools, the "?" guide and Favorites each open and close
-  - Super+M minimizes a window to the taskbar; clicking its dimmed icon brings it back
+  - Super+M minimizes a window to the taskbar; its plate goes grey; clicking it brings the window back
+  - every open window's icon sits on a light plate with a rim, easy to tell apart
 EOF
 exit "$bad"

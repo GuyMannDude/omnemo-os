@@ -21,6 +21,16 @@ BarWidget {
 
   readonly property int iconSize: 20
 
+  // Each open window's icon sits on a light plate with a coloured rim, so an
+  // icon the same colour as the bar (a blue icon on a blue bar) still shows.
+  // Both colours can be set in the [omnemo] block of ~/.config/omarchy/shell.toml
+  // (window-plate, window-rim); the rim follows the accent colour otherwise.
+  // The plate shrinks on a thin bar so it never touches the bar's edges.
+  readonly property color windowPlate: Commons.Color.pick("omnemo.window-plate", "#FFFFFF")
+  readonly property color windowRim: Commons.Color.pick("omnemo.window-rim", tints.accent)
+  readonly property int plateSize: Math.max(16, Math.min(root.iconSize + 8, root.barSize - 2))
+  readonly property int windowIconSize: root.plateSize - 8
+
   // Colored icons: the Papirus 48x48 set in ~/.local/share/omnemo-os/icons (downloaded and
   // kept current by Omnemo OS). Any icon it lacks falls back to the theme
   // icon, then to the old one-color glyph, so a missing set never blanks a button.
@@ -191,7 +201,7 @@ BarWidget {
 
   // Window icons stop before the next widget on the bar (the menus in the
   // middle); the windows that don't fit sit behind a "+N" button.
-  readonly property int windowSlot: Style.bar.iconSlot + Style.space(4)
+  readonly property int windowSlot: root.plateSize + 4
   property int slotsThatFit: 999
 
   function measureRoom() {
@@ -425,7 +435,7 @@ BarWidget {
         bar: root.bar
         text: ""
         hasVisualContent: true
-        fixedWidth: Style.bar.iconSlot + Style.space(4)
+        fixedWidth: root.windowSlot
         tooltipText: root.windowLabel(modelData)
         onPressed: function(b) {
           if (b === Qt.RightButton) root.openMenu(windowTile, windowTile.modelData)
@@ -434,10 +444,11 @@ BarWidget {
 
         Image {
           id: windowColor
+          z: 1
           anchors.centerIn: parent
-          opacity: windowTile.modelData.minimized ? 0.4 : 1
-          width: root.iconSize + 2
-          height: root.iconSize + 2
+          opacity: windowTile.modelData.minimized ? 0.7 : 1
+          width: root.windowIconSize
+          height: root.windowIconSize
           sourceSize.width: 48
           sourceSize.height: 48
           smooth: true
@@ -446,10 +457,31 @@ BarWidget {
         }
         IconImage {
           anchors.centerIn: parent
+          z: 1
           visible: windowColor.status !== Image.Ready
-          opacity: windowTile.modelData.minimized ? 0.4 : 1
-          implicitSize: root.iconSize + 2
+          opacity: windowTile.modelData.minimized ? 0.7 : 1
+          implicitSize: root.windowIconSize
           source: visible ? root.windowIcon(windowTile.modelData) : ""
+        }
+
+        // The plate behind the icon (see windowPlate above). A minimized
+        // window's plate goes grey and its icon fades a little.
+        Rectangle {
+          anchors.centerIn: parent
+          width: root.plateSize
+          height: root.plateSize
+          radius: 7
+          color: windowTile.modelData.minimized ? Qt.darker(root.windowPlate, 1.25) : root.windowPlate
+          border.width: 1
+          border.color: root.windowPlate
+          Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1
+            radius: 6
+            color: "transparent"
+            border.width: 2
+            border.color: root.windowRim
+          }
         }
 
         // The window in front gets a line under its icon.

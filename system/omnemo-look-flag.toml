@@ -16,6 +16,10 @@ background-alpha = 1.0
 accent           = "#0B6BDD"
 hairline         = "#0B6BDD"
 hairline-alpha   = 0.35
+# Each open window's icon on the taskbar sits on a white plate with a rim in
+# the accent colour above. To change either, take the "#" off a line:
+# window-rim     = "#E5252A"   # a red rim, to go with the stripes
+# window-plate   = "#F2F2F2"   # the plate behind the icon
 # The flag bar (guy.flag). Blue matches the "?" icon (Papirus help-browser
 # #435ECE), Guy 11-07; the plugin default stays Old Glory #3C3B6E.
 [flag]
