@@ -51,7 +51,7 @@ BarWidget {
   }
 
   Timer {
-    interval: 15000
+    interval: 5000
     running: true
     repeat: true
     onTriggered: root.now = new Date()
@@ -64,8 +64,10 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: colorIcon.status === Image.Ready ? "" : String.fromCodePoint(0xf0954)
-    hasVisualContent: colorIcon.status === Image.Ready
+    // Guy 12-04: the time over the date, the way the Windows taskbar shows it.
+    text: ""
+    hasVisualContent: true
+    fixedWidth: Math.ceil(Math.max(timeLine.implicitWidth, dateLine.implicitWidth)) + Style.space(12)
     active: root.popupOpen
     useActiveColor: false
     tooltipText: root.popupOpen ? "" : Qt.formatDateTime(root.now, "dddd, MMMM d  ·  h:mm AP") + "  · click for the calendar"
@@ -75,17 +77,28 @@ BarWidget {
       else root.open()
     }
 
-    // Colored icon (Papirus); the glyph above shows only if it is missing.
-    Image {
-      id: colorIcon
+    Column {
       anchors.centerIn: parent
-      width: 22
-      height: 22
-      sourceSize.width: 48
-      sourceSize.height: 48
-      smooth: true
-      source: "file://" + Quickshell.env("HOME") + "/.local/share/omnemo-os/icons/48x48/apps/org.gnome.clocks.svg"
-      visible: status === Image.Ready
+      spacing: -1
+      Text {
+        id: timeLine
+        anchors.right: parent.right
+        textFormat: Text.PlainText
+        text: Qt.formatDateTime(root.now, "h:mm AP")
+        color: Commons.Color.pick("bar.text", Commons.Color.foreground)
+        font.family: Style.fontFamily
+        font.pixelSize: 11
+        font.bold: true
+      }
+      Text {
+        id: dateLine
+        anchors.right: parent.right
+        textFormat: Text.PlainText
+        text: Qt.formatDateTime(root.now, "M/d/yyyy")
+        color: Commons.Color.pick("bar.text", Commons.Color.foreground)
+        font.family: Style.fontFamily
+        font.pixelSize: 11
+      }
     }
   }
 
