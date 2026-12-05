@@ -21,7 +21,7 @@ BarWidget {
   readonly property var leftRows: [
     { header: "Left side: your taskbar" },
     { icon: glyph(0xf06a9), name: "AI meter (robot)", what: "Next to the brain: how much of each AI plan you've used, like a fuel gauge" },
-    { icon: glyph(0xf003b), color: "apps/gbrainy", name: "Pinned buttons",  what: "AI (brain), Browsers and Web apps pop up a row of choices: click one to open it. Files and Apps open straight away; Settings opens the full Omarchy menu" },
+    { icon: glyph(0xf003b), color: "apps/gbrainy", name: "Pinned buttons",  what: "AI (brain), Browsers and Web apps pop up a row of choices: click one to open it. Files and Apps open straight away. Settings moved to the computer screen icon on the right" },
     { icon: glyph(0xf05af), name: "Open windows",    what: "Click to bring up, click again to minimize. Right-click to minimize, add to Favorites or close" },
     { header: "Built in" },
     { icon: glyph(0xf09d1), color: "apps/braindump", name: "Memory", what: root.memoryWhat },
@@ -78,9 +78,9 @@ BarWidget {
     { header: "Right side" },
     { icon: "\uf021",        name: "Update",          what: "Shows only when an Omarchy update is ready: click it to install" },
     { icon: glyph(0xf0141), name: "Hidden icons (‹)", what: "Click to show the icons kept out of the way, and apps running in the background" },
-    { icon: glyph(0xf05b7), color: "apps/preferences-system", name: "Settings (wrench)", what: "Wi-Fi, Bluetooth, Display, Sound, Weather, World clocks and Calendar, by name" },
+    { icon: glyph(0xf05b7), color: "devices/computer", name: "This computer (screen)", what: "All settings, Wi-Fi, Bluetooth, Display, Sound, Weather, World clocks and Calendar, by name" },
     { icon: glyph(0xf057e), name: "Sound",           what: "Click for volume, speakers and microphone; scroll on it to change the volume" },
-    { icon: glyph(0xf0954), color: "apps/org.gnome.clocks", name: "Clock", what: "Hover for the day, date and time. Click for the calendar" },
+    { icon: glyph(0xf0954), color: "apps/org.gnome.clocks", name: "Clock", what: "The time and the date. Hover for the day. Click for the calendar" },
     { icon: glyph(0xf0425), name: "Power",           what: "Battery, power mode, lock, restart, shut down" }
   ]
 
