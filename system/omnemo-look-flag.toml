@@ -30,6 +30,7 @@ blue             = "#435ECE"
 # motion         = "calm"   # slower and gentler, on mains and on battery
 # motion         = "off"    # a still flag
 # motion         = "full"   # the full ripple even on battery or with no graphics card
+# camo           = "ends"   # camo cloth instead of blue at the left and right ends ("left" = left end only)
 # stars          = 0        # no stars at the ends of the blue fields
 # depth          = 0        # the flat flag of 0.9.2: no shine, no motion
 # omnemo-os:end

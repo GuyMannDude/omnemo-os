@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 import Quickshell
+import Quickshell.Widgets
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -35,6 +36,11 @@ BarWidget {
   readonly property color white: Commons.Color.pick("flag.white", "#FFFFFF")
   readonly property color blue: Commons.Color.pick("flag.blue", "#3C3B6E")
   readonly property int stripes: Math.max(3, Math.min(7, Number(Commons.Color.pick("flag.stripes", "5")) || 5))
+  // Camo cloth instead of blue on some of the fields (off unless asked for).
+  // Switched on in the [flag] block of shell.toml:  camo = "left"  (leftmost
+  // field) or  camo = "ends"  (leftmost and rightmost; the middle stays blue).
+  readonly property string camo: Commons.Color.pick("flag.camo", "")
+  readonly property color camoBase: "#4b5320"
   readonly property int fieldPad: 6       // blue reaches this far past the icons
   readonly property int capPad: 21        // ...or this far where there is room for a star
   // Depth (Guy 11-07: "make it pop"). [flag] depth = 0 gives the flat flag, no motion.
@@ -249,6 +255,9 @@ BarWidget {
           x: f ? f.x : 0
           width: f ? f.w : 0
           height: band.height
+          readonly property bool cloth: (index === 0 && (root.camo === "left" || root.camo === "ends"))
+                                        || (root.camo === "ends" && root.fields.length > 1 && index === root.fields.length - 1)
+          readonly property color tone: cloth ? root.camoBase : root.blue
 
           // Ends dissolve into the stripes instead of stopping hard.
           Rectangle {
@@ -259,7 +268,7 @@ BarWidget {
             gradient: Gradient {
               orientation: Gradient.Horizontal
               GradientStop { position: 0.0; color: "transparent" }
-              GradientStop { position: 1.0; color: Qt.rgba(root.blue.r, root.blue.g, root.blue.b, 0.85) }
+              GradientStop { position: 1.0; color: Qt.rgba(field.tone.r, field.tone.g, field.tone.b, 0.85) }
             }
           }
           Rectangle {
@@ -269,7 +278,7 @@ BarWidget {
             height: parent.height
             gradient: Gradient {
               orientation: Gradient.Horizontal
-              GradientStop { position: 0.0; color: Qt.rgba(root.blue.r, root.blue.g, root.blue.b, 0.85) }
+              GradientStop { position: 0.0; color: Qt.rgba(field.tone.r, field.tone.g, field.tone.b, 0.85) }
               GradientStop { position: 1.0; color: "transparent" }
             }
           }
@@ -294,6 +303,23 @@ BarWidget {
               shadowHorizontalOffset: 0
               blurMax: 14
               autoPaddingEnabled: true
+            }
+          }
+          // Camo cloth over the pill, cut to the same shape; the shine, the
+          // rim and the stars still sit on top of it.
+          ClippingRectangle {
+            visible: field.cloth
+            anchors.fill: parent
+            radius: root.depth ? height / 2 : 0
+            color: root.camoBase
+            Image {
+              anchors.fill: parent
+              source: Qt.resolvedUrl("camo.svg")
+              sourceSize.width: 96
+              sourceSize.height: 96
+              fillMode: Image.Tile
+              horizontalAlignment: Image.AlignLeft
+              verticalAlignment: Image.AlignTop
             }
           }
           // The shine on the upper half of the glass.
