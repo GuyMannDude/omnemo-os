@@ -49,8 +49,7 @@ BarWidget {
     { icon: String.fromCodePoint(0xf059f), color: "apps/applications-webbrowsers", label: "Browsers", hint: "Pick a web browser",    group: "browsers" },
     { icon: String.fromCodePoint(0xf08c6), color: "apps/applications-webapps", label: "Web apps", hint: "Pick a web app",        group: "webapps" },
     { icon: String.fromCodePoint(0xf0770), color: "places/folder", label: "Files",    hint: "Open the file manager", command: "omarchy-launch-nautilus" },
-    { icon: String.fromCodePoint(0xf003b), color: "apps/appgrid", label: "Apps",     hint: "Pick an app to open",   command: "omarchy-menu toggle apps" },
-    { icon: String.fromCodePoint(0xf0493), color: "apps/org.gnome.Settings", label: "Settings", hint: "Open the Omarchy menu", command: "omarchy-menu toggle" }
+    { icon: String.fromCodePoint(0xf003b), color: "apps/appgrid", label: "Apps",     hint: "Pick an app to open",   command: "omarchy-menu toggle apps" }
   ]
   // (The Utils wrench moved to the right of the bar as its own widget, guy.utils.)
 
