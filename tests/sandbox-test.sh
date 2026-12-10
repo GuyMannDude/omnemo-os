@@ -18,8 +18,10 @@ ok()  { printf 'ok    %s\n' "$*"; pass=$((pass + 1)); }
 bad() { printf 'FAIL  %s\n' "$*"; failed=$((failed + 1)); }
 check() { local what="$1"; shift; if "$@" >/dev/null 2>&1; then ok "$what"; else bad "$what"; fi; }
 nope()  { local what="$1"; shift; if "$@" >/dev/null 2>&1; then bad "$what"; else ok "$what"; fi; }
-# pip was asked to install, and every such call skipped its download cache.
-pip_nocache() { grep -q '^pip install' "$1" && ! grep '^pip install' "$1" | grep -qv -- '--no-cache-dir'; }
+# pip was asked to install, and every such call skipped its download cache:
+# the --no-cache-dir flag AND PIP_NO_CACHE_DIR=1 (only the env var reaches the
+# build-isolation pip that builds Omnemo; the flag alone leaves ~1 MB behind).
+pip_nocache() { awk '/^pip install/ { n++; if (!/--no-cache-dir/ || !/\[PIP_NO_CACHE_DIR=1\]$/) bad++ } END { exit !(n > 0 && !bad) }' "$1"; }
 
 # ---------------------------------------------------------------- stand-ins
 stub() { cat >"$STUBS/$1"; chmod 755 "$STUBS/$1"; }
@@ -106,7 +108,7 @@ v="$3"; mkdir -p "$v/bin"
 cat >"$v/bin/pip" <<'P'
 #!/bin/bash
 v="$(cd "$(dirname "$0")/.." && pwd)"
-echo "pip $*" >>"$SB_LOG"
+echo "pip $* [PIP_NO_CACHE_DIR=${PIP_NO_CACHE_DIR-}]" >>"$SB_LOG"
 case "$1" in
   install) for a in "$@"; do [[ $a == git+* ]] && echo "${a##*@}" >"$v/ref"; done ;;
   freeze)  echo "omnemo @ git+https://github.com/GuyMannDude/omnemo@$(cat "$v/ref" 2>/dev/null)" ;;
@@ -185,7 +187,7 @@ check "memory registered with crush (really installed)" jq -e '.mcp.omnemo' "$SB
 check "pip kept no download cache" pip_nocache "$SB/log-A"
 # The update's fallback reinstall never runs here (pretend pip lands the pin at
 # once), so also read every pip install the script can make.
-grep 'bin/pip" install' "$REPO/bin/omnemo-os" | sed 's/^.*bin\/pip" /pip /' >"$SB/script-pip.log"
+awk '/bin\/pip" install/ { e = /PIP_NO_CACHE_DIR=1 "\$OMNEMO_VENV\/bin\/pip" install/ ? "1" : ""; sub(/^.*bin\/pip" /, "pip "); print $0 " [PIP_NO_CACHE_DIR=" e "]" }' "$REPO/bin/omnemo-os" >"$SB/script-pip.log"
 check "  ...nor can any pip install in the script (the update's fallback too)" pip_nocache "$SB/script-pip.log"
 nope  "claude's settings file was not created" test -e "$SB/home-A/.claude.json"
 nope  "codex's folder was not created" test -e "$SB/home-A/.codex"
