@@ -426,7 +426,7 @@ omnemo_install() {
     command -v python3 >/dev/null && command -v git >/dev/null || { say "memory: python3 and git are needed to install it" >&2; echo failed; return; }
     say "memory: installing Omnemo (about 130 MB to download; under a minute on a fast line)" >&2
     python3 -m venv "$OMNEMO_VENV" >&2 &&
-    "$OMNEMO_VENV/bin/pip" install --quiet --disable-pip-version-check "$OMNEMO_URL@$OMNEMO_REF" >&2 &&
+    "$OMNEMO_VENV/bin/pip" install --quiet --disable-pip-version-check --no-cache-dir "$OMNEMO_URL@$OMNEMO_REF" >&2 &&
     mkdir -p "$(dirname "$OMNEMO_LINK")" && ln -sfn "$OMNEMO_VENV/bin/omnemo" "$OMNEMO_LINK" &&
     "$OMNEMO_VENV/bin/omnemo" --version >&2
   } && {
@@ -1127,9 +1127,9 @@ cmd_update() {
     if ! "$OMNEMO_VENV/bin/pip" freeze 2>/dev/null | grep -qF "@$OMNEMO_REF"; then
       say "memory: updating the memory program (your memories stay exactly as they are)"
       if [[ -d "$UPD_BK/helpers" ]]; then same="$(helpers_unchanged "$UPD_BK")"; fi
-      if "$OMNEMO_VENV/bin/pip" install --quiet --disable-pip-version-check --upgrade "$OMNEMO_URL@$OMNEMO_REF" >&2 &&
+      if "$OMNEMO_VENV/bin/pip" install --quiet --disable-pip-version-check --no-cache-dir --upgrade "$OMNEMO_URL@$OMNEMO_REF" >&2 &&
          { "$OMNEMO_VENV/bin/pip" freeze 2>/dev/null | grep -qF "@$OMNEMO_REF" ||
-           "$OMNEMO_VENV/bin/pip" install --quiet --disable-pip-version-check --force-reinstall --no-deps "$OMNEMO_URL@$OMNEMO_REF" >&2; }; then
+           "$OMNEMO_VENV/bin/pip" install --quiet --disable-pip-version-check --no-cache-dir --force-reinstall --no-deps "$OMNEMO_URL@$OMNEMO_REF" >&2; }; then
         omnemo_run setup >/dev/null 2>&1 || say "memory: setup reported a problem; 'omnemo-os repair' runs it again"
         tmp="$(mktemp)"; jq --arg ref "$OMNEMO_REF" '.omnemo_ref = $ref' "$RECORD" >"$tmp" && mv "$tmp" "$RECORD"
       else

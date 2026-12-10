@@ -18,6 +18,8 @@ ok()  { printf 'ok    %s\n' "$*"; pass=$((pass + 1)); }
 bad() { printf 'FAIL  %s\n' "$*"; failed=$((failed + 1)); }
 check() { local what="$1"; shift; if "$@" >/dev/null 2>&1; then ok "$what"; else bad "$what"; fi; }
 nope()  { local what="$1"; shift; if "$@" >/dev/null 2>&1; then bad "$what"; else ok "$what"; fi; }
+# pip was asked to install, and every such call skipped its download cache.
+pip_nocache() { grep -q '^pip install' "$1" && ! grep '^pip install' "$1" | grep -qv -- '--no-cache-dir'; }
 
 # ---------------------------------------------------------------- stand-ins
 stub() { cat >"$STUBS/$1"; chmod 755 "$STUBS/$1"; }
@@ -180,6 +182,11 @@ check "says which helpers it will NOT download" grep -q "(claude codex gemini) a
 nope  "no AI helper was downloaded by install (#5)" test -s "$SB/downloads.log"
 check "memory registered with opencode (really installed)" jq -e '.mcp.omnemo' "$SB/home-A/.config/opencode/opencode.json"
 check "memory registered with crush (really installed)" jq -e '.mcp.omnemo' "$SB/home-A/.config/crush/crush.json"
+check "pip kept no download cache" pip_nocache "$SB/log-A"
+# The update's fallback reinstall never runs here (pretend pip lands the pin at
+# once), so also read every pip install the script can make.
+grep 'bin/pip" install' "$REPO/bin/omnemo-os" | sed 's/^.*bin\/pip" /pip /' >"$SB/script-pip.log"
+check "  ...nor can any pip install in the script (the update's fallback too)" pip_nocache "$SB/script-pip.log"
 nope  "claude's settings file was not created" test -e "$SB/home-A/.claude.json"
 nope  "codex's folder was not created" test -e "$SB/home-A/.codex"
 check "Super+M line is in bindings.lua" grep -q 'o.rebind("SUPER + M", "Minimize window to the taskbar", "omnemo-window-minimize")' "$SB/home-A/.config/hypr/bindings.lua"
@@ -238,6 +245,7 @@ if [[ -n $OLD && -x "$OLD/bin/omnemo-os" ]]; then
   echo "// the person's own edit" >>"$SB/home-C/.config/omarchy/plugins/guy.clock/BarWidget.qml"
   sed -i 's/#435ECE/#123456/' "$SB/home-C/.config/omarchy/shell.toml"
   mkdir -p "$SB/home-C/.local/share/omnemo"; echo "a memory" >"$SB/home-C/.local/share/omnemo/store.db"
+  logC=$(wc -l <"$SB/log-C")
   as C "$REPO/bin/omnemo-os" update >"$SB/C.update.out" 2>&1 </dev/null
   check "update exits 0" test $? = 0
   R="$SB/home-C/.local/state/omnemo-os/installed.json"
@@ -253,6 +261,8 @@ if [[ -n $OLD && -x "$OLD/bin/omnemo-os" ]]; then
   check "the new help row is in place" grep -q "Windows won't move or resize" "$SB/home-C/.config/omarchy/plugins/guy.help/BarWidget.qml"
   check "the person's bar colour was kept" grep -q '#123456' "$SB/home-C/.config/omarchy/shell.toml"
   check "the memory program moved to the new pin" grep -q "$(sed -n 's/^OMNEMO_REF="\(.*\)"/\1/p' "$REPO/bin/omnemo-os")" "$SB/home-C/.local/share/omnemo-venv/ref"
+  tail -n +$((logC + 1)) "$SB/log-C" >"$SB/C.update.log"
+  check "  ...and pip kept no download cache" pip_nocache "$SB/C.update.log"
   check "the memories were not touched" grep -q "a memory" "$SB/home-C/.local/share/omnemo/store.db"
   nope  "update downloaded no AI helper" test -s "$SB/downloads.log"
   # A second home where the person changed nothing: our colour block is swapped for the new one.
