@@ -17,6 +17,11 @@ BarWidget {
   property int shownYear: now.getFullYear()
   property int shownMonth: now.getMonth()
 
+  // Omarchy's bar is 26 tall by default, just room for the time over the
+  // date. On a thinner bar the clock shows the time only; the date is still
+  // in the hover text and the calendar. (barSize = size-horizontal.)
+  readonly property bool oneLine: !root.vertical && root.barSize < 26
+
   property bool popupOpen: false
   readonly property bool opened: popupOpen
   // The shell's summon (the Utils strip's Calendar) calls these.
@@ -67,7 +72,8 @@ BarWidget {
     // Guy 12-04: the time over the date, the way the Windows taskbar shows it.
     text: ""
     hasVisualContent: true
-    fixedWidth: Math.ceil(Math.max(timeLine.implicitWidth, dateLine.implicitWidth)) + Style.space(12)
+    fixedWidth: Math.ceil(root.oneLine ? timeLine.implicitWidth
+      : Math.max(timeLine.implicitWidth, dateLine.implicitWidth)) + Style.space(12)
     active: root.popupOpen
     useActiveColor: false
     tooltipText: root.popupOpen ? "" : Qt.formatDateTime(root.now, "dddd, MMMM d  ·  h:mm AP") + "  · click for the calendar"
@@ -92,6 +98,7 @@ BarWidget {
       }
       Text {
         id: dateLine
+        visible: !root.oneLine
         anchors.right: parent.right
         textFormat: Text.PlainText
         text: Qt.formatDateTime(root.now, "M/d/yyyy")
