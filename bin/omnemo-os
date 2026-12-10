@@ -7,7 +7,7 @@
 # what install created.
 set -euo pipefail
 
-VERSION="0.9.3"
+VERSION="0.9.4"
 # Follow the ~/.local/bin/omnemo-os link back to the installed copy.
 REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 PLUGIN_SRC="$REPO_DIR/plugins"

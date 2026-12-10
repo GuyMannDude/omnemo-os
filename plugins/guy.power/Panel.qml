@@ -11,6 +11,9 @@ import "Model.js" as Model
 
 Panel {
   id: root
+  // Keeps Omarchy's name on purpose: SUPER+CTRL+P, the stock menu and guy.help
+  // reach the power panel as "omarchy.power". The installer takes omarchy.power
+  // off the bar, so this copy is the one owner of that name and IPC target.
   moduleName: "omarchy.power"
   ipcTarget: "omarchy.power"
   // manageIpc: false so this panel can own the single IpcHandler the target

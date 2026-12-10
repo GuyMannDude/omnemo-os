@@ -184,7 +184,7 @@ nope  "claude's settings file was not created" test -e "$SB/home-A/.claude.json"
 nope  "codex's folder was not created" test -e "$SB/home-A/.codex"
 check "Super+M line is in bindings.lua" grep -q 'o.rebind("SUPER + M", "Minimize window to the taskbar", "omnemo-window-minimize")' "$SB/home-A/.config/hypr/bindings.lua"
 check "the minimize program is installed" test -x "$SB/home-A/.local/bin/omnemo-window-minimize"
-check "record says 0.9.3" test "$(jq -r .edition_version "$SB/home-A/.local/state/omnemo-os/installed.json")" = 0.9.3
+check "record says 0.9.4" test "$(jq -r .edition_version "$SB/home-A/.local/state/omnemo-os/installed.json")" = 0.9.4
 check "the omnemo-os command link works" test -x "$SB/home-A/.local/bin/omnemo-os"
 as A "$SB/home-A/.local/bin/omnemo-os" status >"$SB/A.status.out" 2>&1
 check "status names the helpers that have the memory" grep -q "AI helpers on this computer: opencode crush" "$SB/A.status.out"
@@ -241,7 +241,7 @@ if [[ -n $OLD && -x "$OLD/bin/omnemo-os" ]]; then
   as C "$REPO/bin/omnemo-os" update >"$SB/C.update.out" 2>&1 </dev/null
   check "update exits 0" test $? = 0
   R="$SB/home-C/.local/state/omnemo-os/installed.json"
-  check "record says 0.9.3, updated from $oldv" test "$(jq -r '.edition_version + " " + .updated_from' "$R")" = "0.9.3 $oldv"
+  check "record says 0.9.4, updated from $oldv" test "$(jq -r '.edition_version + " " + .updated_from' "$R")" = "0.9.4 $oldv"
   check "same install-day backup is kept" test -f "$(jq -r .backup_dir "$R")/shell.json"
   check "Super+M line arrived, once" test "$(grep -c 'SUPER + M' "$SB/home-C/.config/hypr/bindings.lua")" = 1
   check "one managed block in bindings.lua" test "$(grep -c 'omnemo-os:begin' "$SB/home-C/.config/hypr/bindings.lua")" = 1

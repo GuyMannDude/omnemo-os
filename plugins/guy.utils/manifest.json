@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "guy.utils",
   "name": "This computer",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "author": "Project Sparks",
   "description": "A computer screen icon on the right of the bar that pops up All settings, Wi-Fi, Bluetooth, Display, Sound, Weather, World clocks and Calendar by name",
   "kinds": [

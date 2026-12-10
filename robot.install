@@ -17,7 +17,7 @@
   // JSON with // line comments (strip them before parsing).
 
   "product": "Omnemo OS",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "robot_install_sh": null,
   "guide": "https://github.com/GuyMannDude/omnemo-os#install",
   "human_yes_required": true,

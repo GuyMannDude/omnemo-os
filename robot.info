@@ -7,7 +7,7 @@
   //
   // Single JSON object, UTF-8. JavaScript-style // line comments are
   // stripped before parsing. Facts are taken from bin/omnemo-os,
-  // MANIFEST.md and the plugins at release v0.9.3.
+  // MANIFEST.md and the plugins at release v0.9.4.
   //
   // THIS INSTALLER CHANGES SOMEONE'S DESKTOP. An agent must get its
   // human's yes before running `omnemo-os install`, `update` or `uninstall`.
@@ -16,8 +16,8 @@
 
   "name": "Omnemo OS",
   "tagline": "Omarchy, made easy, made for memory: a friendlier desktop layer for Omarchy with Omnemo shared AI memory built in.",
-  "summary": "Omnemo OS is an edition of the Omarchy Linux desktop, installed as a layer on top of a stock Omarchy 4.5 computer, not a fork. One command adds a bar along the bottom with a taskbar, plain-words menus (Tools, Favorites, a wrench for settings), a \"?\" guide to every icon and a flag-style bar look; switches workspaces to floating windows; and installs Omnemo so the AI helpers already on the computer share one memory. It backs up everything it touches first, and `omnemo-os uninstall` puts the computer back byte for byte, keeping the memories unless the person types DELETE.",
-  "version": "0.9.3",
+  "summary": "Omnemo OS is an edition of the Omarchy Linux desktop, installed as a layer on top of a stock Omarchy 4.5 computer, not a fork. One command adds a bar along the bottom with a taskbar, plain-words menus (Tools, Favorites, a computer screen icon for settings), a \"?\" guide to every icon and a flag-style bar look; switches workspaces to floating windows; and installs Omnemo so the AI helpers already on the computer share one memory. It backs up everything it touches first, and `omnemo-os uninstall` puts the computer back byte for byte, keeping the memories unless the person types DELETE.",
+  "version": "0.9.4",
   "status": "Public Preview. 1.0 waits for one test: a full Omarchy version update on a stock computer with the edition on.",
   "license": "MIT",
   "homepage": "https://projectsparks.ai/omnemo-os",
