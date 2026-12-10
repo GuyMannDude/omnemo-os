@@ -83,3 +83,26 @@ Order #7986. Lab record, screenshots and snapshots stay with the lab VM (`shots/
   - **FINDING — left behind by the Omnemo install, not removed by uninstall:** ~/.cache/pip (78 MB, pip's download cache from the Omnemo install); ~/.cache/huggingface (48 KB: a download log + a harness list); ~/.cache/Microsoft/DeveloperTools/.onnxruntime/ (36 KB, including a `deviceid` file the onnxruntime library writes). Not fixed in this run.
 - **Gate:** sandbox-test inside the VM with the update walk from 448134f (the commit before the pin bump): 57 passed, 0 failed, including "the memory program moved to the new pin" and "home is exactly as before the old install". gate-test (installer path given): rc 0, 4.6.1-2 accepted as stable.
 - Not done: reboot with the edition, thin bar, wrench-glyph fallback by eye, a real (not sandbox) update run, `omarchy snapshot create` (README step 1, needs the password; skipped).
+
+## Run C — 2026-12-09 (update 0.9.3 → 0.9.4 @ 0739168 across `omarchy update` 4.6.0 → 4.6.1, QEMU VM)
+Order #7994. Lab record and screenshots stay with the lab VM (`runC/`, `shots/runC`).
+- **Path:** a copy of the run #11 disk (4.6.0) with run #11's leftovers moved aside first. 0.9.3 (f37fb10) installed, rc 0, 52 s → `omarchy update` to 4.6.1-1 (kernel 7.3.6, Hyprland 0.57.2) → reboot → the installed 0.9.3 command ran `omnemo-os update` (pointed at this branch), rc 0, 13 s → uninstall, rc 0, memories kept.
+- **After the update: PASS.** Status says 0.9.4, updated from 0.9.3; one bar; the 0.9.4 bar by eye (time over date, computer-screen settings icon, power symbol); Omnemo moved to the pinned 86f6a3de (0.2.1).
+- **FINDING — pip's build step kept a cache:** the update rewrote one file in `~/.cache/pip`. Omnemo builds with setuptools, and pip fetches it in a separate build step that does not see `--no-cache-dir`. Measured with the real install line on an empty cache: the flag alone leaves about 1 MB; flag + `PIP_NO_CACHE_DIR=1` leaves no cache folder. Fixed in cd8441c (proved in run #13 below).
+- **Known limit, same class as 0.9.2's helpers:** the 78 MB `~/.cache/pip` a 0.9.3 install wrote stays after update and uninstall (pip's cache is shared; nothing can tell which files are ours). MANIFEST 4a says how to clear it.
+- Not done: driven over ssh in the desktop's environment, not typed in a Terminal; Omarchy's own changed files sorted by owner and time, not read byte by byte.
+
+## Run #13 + run C2 — 2026-12-09 (cache proofs for cd8441c, `PIP_NO_CACHE_DIR=1`)
+Order #8005. Lab: `run13/`, `runC2/`.
+- **Run #13, fresh Omarchy 4.6.1-1 OS install** (the 4.6.1 ISO installs from an image in about 40 s and reboots straight into the disk; checked it was the real encrypted disk, first boot). `~/.cache/pip` absent before, after install (rc 0, 39 s), after the warm-up, after a second `omnemo setup`, after uninstall. Setup and warm-up write only `~/.cache/huggingface` and `~/.cache/Microsoft/DeveloperTools/.onnxruntime`; Omnemo itself never calls pip.
+- **Run C2, a copy of the run C disk:** a 0.9.3 install wrote its pip cache (921 entries); `omnemo-os update` to cd8441c, rc 0, 13 s. The cache listing (path, type, mode, size, time, sha256) was identical after the update and again after uninstall: nothing ours was added or touched.
+- **Gate:** sandbox-test in the VM 60/0 (update walk from v0.9.3). Removing `PIP_NO_CACHE_DIR=1` from any one of the three pip lines makes it fail (2, 2 and 1 failures).
+
+## Last look — 2026-12-09 (cd8441c on the run #13 disk, fresh Omarchy 4.6.1-1)
+Order #8007. Screenshots `shots/run13L`, on a copy of the run #13 disk (run #13 itself untouched).
+- **Install:** rc 0, 74 s; one bar; `tests/bar-check.sh` ok.
+- **Reboot with the edition on: PASS.** Disk password, straight to the desktop: one bar, at the bottom, flag under it, power symbol on the right (no battery), bar-check ok.
+- **4.6's new apps in Favorites: every one shows its own icon.** 4.6 pins folio (Files), omarchy-browser, omarchy-terminal, omarchy-agent, cliamp and Game Vibes to the dock, so Favorites lists them. None has a Papirus icon, so the colored-icon step logs "Cannot open …svg" once per app, and the next step shows the icon theme's own icon. Wrench: none. Blank: none. The log lines are harmless noise. (The one-color glyph only appears for an app whose launcher names no icon at all.)
+- **Apps list (Super+Alt+Space):** Files, Browser, Terminal, Agent, cliamp and Game Vibes each have an icon; one "Terminal" only (foot stays hidden on 4.6.1).
+- **Thin bar** (`size-horizontal` in the `[bar]` part of `~/.config/omarchy/shell.toml`; Omarchy's default is 26): at 20 the taskbar plates, icons, menus and power symbol all fit, and bar-check stays ok. **FINDING — the clock does not fit a thinner bar:** our clock is two lines of fixed 11 px type. At 26 it just fits; at 24 the time pokes above the bar's pill; at 22 and 20 the time is cut off at the top. Only for someone who makes the bar thinner; the default is fine. Not fixed in this run.
+- Not done: Omarchy's own clock on a thin bar without the edition (no stock comparison); a vertical bar; a theme other than the default.
