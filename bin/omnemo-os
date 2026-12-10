@@ -182,9 +182,11 @@ NAME_MARK="# omnemo-os: friendly name (omnemo-os repair puts it back)"
 # Omarchy's white and vantablack themes name these icon sets; neither is
 # installed, so app icons vanish in those themes. (upstream report pending)
 ICON_SHIMS=(Yaru-gray Yaru-grey)
-# desktop id | friendly name | plain description
+# desktop id | friendly name | plain description | twin: when that app is there,
+# ours is hidden as well. Omarchy 4.6 ships its own "Terminal" (it opens the
+# terminal you picked, like Super+Enter), so a renamed foot would be a second one.
 FRIENDLY_NAMES=(
-  "foot|Terminal|Type commands to your computer"
+  "foot|Terminal|Type commands to your computer|omarchy-terminal"
   "omacalc|Calculator|Add, subtract and more"
   "omawrite|Writer|Write notes and documents"
 )
@@ -227,25 +229,42 @@ restore_managed() {   # "$1" = backup dir
 # Rename apps whose desktop names mean nothing to a non-developer. The copy in
 # ~/.local/share/applications wins over the system one; an Omarchy migration
 # can copy foot.desktop back over it, which `status` spots and `repair` fixes.
+app_present() {   # desktop id: ours, Omarchy's or the system's copy exists
+  [[ -f "$APPS_DIR/$1.desktop" || -f "/usr/share/omarchy/applications/$1.desktop" || -f "/usr/share/applications/$1.desktop" ]]
+}
+
+# Our copy is in place: marked, and hidden exactly when its twin is there.
+friendly_name_ok() {   # id twin
+  local target="$APPS_DIR/$1.desktop" want=no have=no
+  grep -qxF -e "$NAME_MARK" "$target" 2>/dev/null || return 1
+  [[ -n $2 ]] && app_present "$2" && want=yes
+  awk '/^\[/ { m = ($0 == "[Desktop Entry]") } m && $0 == "NoDisplay=true" { f = 1 } END { exit !f }' "$target" && have=yes
+  [[ $want == "$have" ]]
+}
+
 apply_friendly_names() {
-  local entry id name comment src target tmp saved
+  local entry id name comment twin hide src target tmp saved
   mkdir -p "$APPS_DIR"
   for entry in "${FRIENDLY_NAMES[@]}"; do
-    IFS='|' read -r id name comment <<<"$entry"
+    IFS='|' read -r id name comment twin <<<"$entry"
     target="$APPS_DIR/$id.desktop"
-    grep -qxF -e "$NAME_MARK" "$target" 2>/dev/null && continue
+    friendly_name_ok "$id" "$twin" && continue
+    hide=""; [[ -n $twin ]] && app_present "$twin" && hide=1
     src=""
     for src in "$target" "/usr/share/omarchy/applications/$id.desktop" "/usr/share/applications/$id.desktop"; do
-      [[ -f $src ]] && break
+      # A marked copy is ours: rebuild it from the app's own file, not from itself.
+      [[ -f $src ]] && ! { [[ $src == "$target" ]] && grep -qxF -e "$NAME_MARK" "$src"; } && break
       src=""
     done
     [[ -n $src ]] || continue   # app not installed
     tmp="$(mktemp)"
-    awk -v name="$name" -v comment="$comment" '
+    awk -v name="$name" -v comment="$comment" -v hide="$hide" '
       /^\[/ { main = ($0 == "[Desktop Entry]") }
+      main && /^NoDisplay=/ { next }
       main && /^Name=/ && !n { print "Name=" name; n = 1; next }
       main && /^Comment=/ && !c { print "Comment=" comment; c = 1; next }
-      { print }' "$src" >"$tmp"
+      { print }
+      $0 == "[Desktop Entry]" && hide { print "NoDisplay=true" }' "$src" >"$tmp"
     printf '%s\n' "$NAME_MARK" >>"$tmp"
     # An unmarked copy in ~/.local/share/applications may hold the user's own
     # edits; keep it before we replace it.
@@ -261,11 +280,11 @@ apply_friendly_names() {
 }
 
 missing_friendly_names() {
-  local entry id
+  local entry id twin
   for entry in "${FRIENDLY_NAMES[@]}"; do
-    id="${entry%%|*}"
+    IFS='|' read -r id _ _ twin <<<"$entry"
     [[ -f "/usr/share/applications/$id.desktop" || -f "/usr/share/omarchy/applications/$id.desktop" ]] || continue
-    grep -qxF -e "$NAME_MARK" "$APPS_DIR/$id.desktop" 2>/dev/null || printf '%s\n' "$id"
+    friendly_name_ok "$id" "$twin" || printf '%s\n' "$id"
   done
 }
 

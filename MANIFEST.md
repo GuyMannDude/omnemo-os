@@ -40,7 +40,7 @@ Rename to one product namespace (e.g. omnemo-os.*) after CC's name check.
 |---|---|---|
 | One-bar guard | ~/.local/bin/omnemo-one-bar + ~/.config/systemd/user/omnemo-one-bar.{service,timer} (every 30 s) | Quickshell never cleans its runtime folders; when /run/user tmpfs fills, every restart stacks another bar. The guard keeps one launcher (TERM, never KILL, own processes only) and removes dead instance folders |
 | Minimize program | ~/.local/bin/omnemo-window-minimize | what Super+M runs: Omarchy's own minimize without its "floating workspaces only" rule. The taskbar brings the window back on any layout |
-| Friendly names | ~/.local/share/applications/{foot,omacalc,omawrite}.desktop → Terminal, Calculator, Writer | "foot" means nothing to a non-developer. Marked with `# omnemo-os: friendly name` |
+| Friendly names | ~/.local/share/applications/{foot,omacalc,omawrite}.desktop → Terminal, Calculator, Writer | "foot" means nothing to a non-developer. Marked with `# omnemo-os: friendly name`. Omarchy 4.6 has its own Terminal (omarchy-terminal.desktop, opens the terminal you picked); there foot is also hidden (`NoDisplay=true`) so one Terminal shows |
 | Text files open in Writer | ~/.config/mimeapps.list (`xdg-mime default omawrite.desktop text/plain`) | stock opens .txt in nvim inside a terminal |
 | Icon-set stand-ins | ~/.local/share/icons/Yaru-gray, Yaru-grey (index.theme, Inherits=Yaru,hicolor) | stock White and Vantablack themes name icon sets that aren't installed, so app icons vanish (upstream report to file) |
 
