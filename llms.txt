@@ -1,6 +1,6 @@
 # Omnemo OS
 
-> Omarchy, made easy, made for memory. An edition of the Omarchy Linux desktop installed as a user-level layer on a stock Omarchy 4.5 computer: a bottom bar with a taskbar, plain-words menus, a "?" guide to every icon and a flag look; floating windows; and Omnemo shared memory for the AI helpers already installed. Everything it touches is backed up first, and `omnemo-os uninstall` restores it byte for byte. v0.9.3 Public Preview, MIT.
+> Omarchy, made easy, made for memory. An edition of the Omarchy Linux desktop installed as a user-level layer on a stock Omarchy 4.5 computer: a bottom bar with a taskbar, plain-words menus, a "?" guide to every icon and a flag look; floating windows; and Omnemo shared memory for the AI helpers already installed. Everything it touches is backed up first, and `omnemo-os uninstall` restores it byte for byte. v0.9.4 Public Preview, MIT.
 
 This installer changes a person's desktop. An agent must explain what changes and get its human's yes before running `bin/omnemo-os install`, `omnemo-os update` or `omnemo-os uninstall`. It needs Omarchy 4.5 stable or newer (`pacman -Q omarchy` 4.5.0-1+; a 4.5.0 pre-release only with `--allow-rc`), runs without sudo, and must run in a terminal inside the logged-in desktop. Memories in `~/.local/share/omnemo` survive uninstall unless the person types DELETE.
 

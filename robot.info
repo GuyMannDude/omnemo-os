@@ -179,6 +179,7 @@
   },
 
   "changelog": [
+    {"version": "0.9.4", "date": "2026-12-09", "changes": ["Open-window icons sit on a white plate with an accent rim; a gold star marks the window in front.", "Settings moved to a computer screen icon on the right, All settings first.", "The clock shows the time over the date.", "A power symbol on the bar; the power panel ends with a Turn off row.", "Optional camo cloth on the flag's end fields."]},
     {"version": "0.9.3", "date": "2026-11-11", "changes": ["`omnemo-os update`.", "The flag ripples like cloth, holds still on battery and without a graphics card.", "Safety copies of the AI helpers' settings files, restored at uninstall.", "Never downloads AI helpers; memory goes only to helpers really installed.", "Super + M minimizes to the taskbar on every workspace layout."]},
     {"version": "0.9.2", "date": "2026-11-07", "changes": ["Colored Papirus icons, Hwy 180 wallpaper choice, Keep-or-fresh memory questions."]},
     {"version": "0.9.1", "date": "2026-10-31", "changes": ["Installs Omnemo memory with the desktop."]},

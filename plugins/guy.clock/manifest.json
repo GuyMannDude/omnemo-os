@@ -4,7 +4,7 @@
   "name": "Clock Icon",
   "version": "0.9.4",
   "author": "Project Sparks",
-  "description": "A clock icon that saves bar space: hover for the day, date and time, click for the calendar",
+  "description": "The time over the date on the bar: hover for the day, date and time, click for the calendar",
   "kinds": [
     "bar-widget"
   ],
