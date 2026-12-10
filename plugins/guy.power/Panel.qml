@@ -1,5 +1,6 @@
 // Copied from omarchy.power, Omarchy 4.5.0, MIT: see LICENSE.omarchy in this folder.
 // Our changes: a power symbol on the bar, and a 'Turn off' row in the panel.
+// Both show on every PC; the battery and power-profile parts only with a battery.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -29,11 +30,13 @@ Panel {
   // With the percentage shown the button paints a text block wider than an
   // icon, so the open-panel mark takes the painted width instead of the
   // icon-sized fraction of the slot the fallback assumes.
-  readonly property real openPanelIndicatorWidth: showPercentage && !button.vertical ? button.glyphPaintedWidth : 0
+  readonly property real openPanelIndicatorWidth: percentShown ? button.glyphPaintedWidth : 0
   readonly property bool batteryPresent: {
     var device = UPower.displayDevice
     return !!(device && device.isPresent)
   }
+  // No battery, no percentage: a desktop shows the plain power symbol.
+  readonly property bool percentShown: showPercentage && batteryPresent && !button.vertical
 
   function upowerStates() {
     return {
@@ -199,14 +202,8 @@ Panel {
 
   onOpenedChanged: {
     if (opened) {
-      if (!batteryPresent) {
-        // Deferred: closing here writes the very property whose change
-        // is being notified, which QML reports as a binding loop for
-        // Panel.opened on every open attempt without a battery.
-        Qt.callLater(function() { root.close() })
-        return
-      }
-
+      // Stock closes the panel here when there is no battery; ours stays
+      // open, because the Turn off row is for every PC.
       refresh()
       var idx = profiles.indexOf(activeProfile)
       profileIndex = idx >= 0 ? idx : 0
@@ -214,11 +211,8 @@ Panel {
     }
   }
 
-  onBatteryPresentChanged: if (!batteryPresent) close()
-
-  visible: batteryPresent
-  implicitWidth: batteryPresent ? button.implicitWidth : 0
-  implicitHeight: batteryPresent ? button.implicitHeight : 0
+  implicitWidth: button.implicitWidth
+  implicitHeight: button.implicitHeight
 
   Process {
     id: batteryProc
@@ -295,12 +289,11 @@ Panel {
     // Guy 12-04: a power symbol on the bar instead of the battery; the panel
     // it opens (battery, power profile) is unchanged.
     text: String.fromCodePoint(0xf0425)
-    labelText: root.showPercentage && !vertical ? Commons.I18n.formatNumber(Math.round(root.batteryFraction * 100)) + "%" : ""
-    slotSize: Style.bar.iconSlot * (root.showPercentage && !vertical ? 2 : 1)
+    labelText: root.percentShown ? Commons.I18n.formatNumber(Math.round(root.batteryFraction * 100)) + "%" : ""
+    slotSize: Style.bar.iconSlot * (root.percentShown ? 2 : 1)
     tooltipText: ""
     onPressed: function(b) {
-      if (!root.batteryPresent) return
-      if (b === Qt.RightButton) root.togglePercentage()
+      if (b === Qt.RightButton) { if (root.batteryPresent) root.togglePercentage() }
       else root.toggle()
     }
   }
@@ -310,7 +303,7 @@ Panel {
     anchorItem: button
     owner: root
     bar: root.bar
-    open: root.opened && root.batteryPresent
+    open: root.opened
     focusTarget: panel.loadedContent
     contentWidth: panel.fittedContentWidth(Style.space(380))
     contentHeight: panel.fittedContentHeight(panel.loadedContentHeight)
@@ -338,6 +331,7 @@ Panel {
 
         // ---------- Hero: battery icon · title/status · percentage ----------
         Item {
+          visible: root.batteryPresent
           width: parent.width
           implicitHeight: Math.max(heroIcon.implicitHeight, heroLabels.implicitHeight, heroPercent.implicitHeight)
 
@@ -405,6 +399,7 @@ Panel {
 
         // ---------- Battery progress bar ----------
         Item {
+          visible: root.batteryPresent
           width: parent.width
           implicitHeight: Style.space(8)
 
@@ -445,7 +440,7 @@ Panel {
         // the battery sits above the charge-control start threshold, and we
         // refuse to flicker the whole panel for that ~1s window.
         Row {
-          visible: root.batteryInfo.percentage !== undefined
+          visible: root.batteryPresent && root.batteryInfo.percentage !== undefined
           width: parent.width
           spacing: Style.space(20)
 
@@ -453,7 +448,13 @@ Panel {
             width: (parent.width - parent.spacing) / 2
             spacing: Style.spacing.labelGap
             InfoPair { label: Commons.I18n.t("power.batterySize"); value: root.reading(root.batteryInfo.size) }
-            InfoPair { label: Commons.I18n.t("power.chargeCycles"); value: root.reading(root.batteryInfo.cycles) || "—" }
+            InfoPair {
+              // Omarchy 4.6 dropped this row and its words: hide it there
+              // instead of showing the raw key.
+              visible: label !== "power.chargeCycles"
+              label: Commons.I18n.t("power.chargeCycles")
+              value: root.reading(root.batteryInfo.cycles) || "—"
+            }
           }
 
           Column {
@@ -472,10 +473,12 @@ Panel {
 
         // ---------- Power profile picker ----------
         PanelSeparator {
+          visible: root.batteryPresent
           foreground: root.bar.foreground
         }
 
         Column {
+          visible: root.batteryPresent
           width: parent.width
           spacing: Style.space(10)
 
