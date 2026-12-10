@@ -6,11 +6,11 @@ Omarchy, made easy, made for memory.
 
 ![Ten seconds on the bar: Files opens from the taskbar, then the Tools menu, then the "?" guide](docs/tour.gif)
 
-*Both from a fresh Omarchy 4.5 install with nothing else changed. The wallpaper is the Hwy 180 one the edition adds.*
+*The picture is 0.9.4 on a fresh Omarchy 4.6.1 install with nothing else changed; the wallpaper is the Hwy 180 one the edition adds. The clip is older: 0.9.3 on a fresh Omarchy 4.5 install.*
 
 Omnemo OS is our edition of [Omarchy](https://github.com/omacom/omarchy): the same Omarchy underneath, a desktop that works the way people expect (a taskbar, plain-words buttons, a "?" guide to every icon, and the flag bar), made to run with [Omnemo](https://github.com/GuyMannDude/omnemo) memory, so the AI helpers on your computer remember you. It doesn't replace Omarchy: three lines you paste install it, and one command puts your computer back exactly as it was.
 
-**Status: v0.9 Public Preview.** It runs on Omarchy 4.5 stable (out since 2026-11-05). It will be called 1.0 when it has come through a full Omarchy version update on a stock computer with the edition on. Expect rough edges, and tell us about them (see below).
+**Status: v0.9 Public Preview.** Version 0.9.4 was tested in a virtual machine on fresh installs of Omarchy 4.6.1, 4.6.0 and 4.5.0, and as an update from 0.9.3 on a computer that Omarchy itself had just updated from 4.6.0 to 4.6.1. It will be called 1.0 when it has come through a full Omarchy version update on a stock computer with the edition on. Expect rough edges, and tell us about them (see below).
 
 **Your windows will float.** Stock Omarchy tiles: windows fill the screen side by side and you steer them from the keyboard. Omnemo OS switches that to windows that overlap, that you drag and resize with the mouse, with a taskbar to find them again. If tiling is why you chose Omarchy, this is the biggest change you will notice; Super + L (Super is the Windows key) steps the current workspace through three layouts: floating, side by side, and a sliding row. A note says which one you are on; keep pressing until it says floating to get free windows back.
 
